@@ -19,6 +19,15 @@ Download and extract the [ZIP](https://github.com/ShironaLink/LinkHUB-Conxel-EN/
 | [works/akari/viewer.html](works/akari/viewer.html) | Explore all 30 layers of *Connecting Lights*. |
 | [app/index.html](app/index.html) | Paint or edit layers, then [add a star with Node.js](app/README.md). |
 
+## What hardware do I need?
+
+**We tested Conxel on a GeForce RTX 2080 SUPER with 8 GB of VRAM.** We haven't measured the minimum VRAM requirement. The following tasks also worked offline in Chrome on Windows with GPU acceleration disabled.
+
+- Hide and restore layers in [*Night Swimmer*](works/night_swimmer/viewer.html) (25 layers) and [*Connecting Lights*](works/akari/viewer.html) (30 layers).
+- Open the 1440 × 1080 sample with 31 layers in [Conxel Paint](app/README.md), add a layer, draw a stroke, undo it and redo it.
+
+Paint and the artwork viewers display stored pixels in layer order. **Painting and viewing require no generative AI inference.** Higher resolutions and more layers can increase memory use and rendering time. If you use an LLM to write code or an AI model to generate images or video, the computing requirements depend on the model or service you choose.
+
 ## Explore the research
 
 - [Research overview](paper/README.md) covers the idea, results, limitations and open questions.
