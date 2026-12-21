@@ -51,7 +51,7 @@ The GENSHI character examples demonstrate the workflow. This repository contains
 | Business operations, advertising or promotion | No | Yes |
 | Sell another product that reuses LinkHUB’s proprietary implementation | No | No |
 
-The [LinkHUB Noncommercial License 1.0](LICENSE) covers the software. See the [English translation](LICENSE_EN.md) and [licensing policy](LICENSE_POLICY_EN.md). Purchase the GENSHI set on BOOTH before using the official tools commercially. The [research and artwork](media/LICENSE.md) are licensed separately under CC BY-NC 4.0.
+The [LinkHUB Noncommercial License 1.0](LICENSE) covers the software. See the [English translation](LICENSE_EN.md) and [licensing policy](LICENSE_POLICY_EN.md). Purchase the [GENSHI set on BOOTH](https://linkhub.booth.pm/items/9459342) before using the official tools commercially. The [research and artwork](media/LICENSE.md) are licensed separately under CC BY-NC 4.0.
 
 You may independently implement the published theory in your own code, including commercial products that compete with GENSHI. No application, purchase or royalties are required. Optional credit is appreciated.
 
