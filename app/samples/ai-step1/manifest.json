@@ -1,0 +1,885 @@
+{
+  "version": 1,
+  "format": "dokodoko-concept-rgba-v1",
+  "title": "Connecting Lights",
+  "author": "Shirona Link",
+  "width": 1440,
+  "height": 1080,
+  "layers": [
+    {
+      "id": "layer-0",
+      "concept": "akari-wo-tsunagu:sky",
+      "name": "sky",
+      "label": "Sky before dawn",
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1080,
+      "offset": 0,
+      "count": 1555200,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "1ca59dd77f2911c1a20d16a61b69be1db5592df1febe919be0959c2e34d96850"
+    },
+    {
+      "id": "layer-1",
+      "concept": "akari-wo-tsunagu:stars",
+      "name": "stars",
+      "label": "Stars",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 601,
+      "offset": 1555200,
+      "count": 865440,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        0,
+        1440,
+        601
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "c500821b7f4696aefa5d9698866ac8241ac7f6e47a037402a2269faa3af42ef1"
+    },
+    {
+      "id": "layer-2",
+      "concept": "akari-wo-tsunagu:sky-hub",
+      "name": "sky-hub",
+      "label": "Knot in the sky",
+      "z": 2,
+      "x": 159,
+      "y": 49,
+      "width": 736,
+      "height": 290,
+      "offset": 2420640,
+      "count": 213440,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        159,
+        49,
+        895,
+        339
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "68ccd8e6bce41bdb8cb7fd63bd997780c09f7d891ef67659eda97ca157459a60"
+    },
+    {
+      "id": "layer-3",
+      "concept": "akari-wo-tsunagu:clouds",
+      "name": "clouds",
+      "label": "Clouds at dawn",
+      "z": 3,
+      "x": 0,
+      "y": 501,
+      "width": 1440,
+      "height": 132,
+      "offset": 2634080,
+      "count": 190080,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        501,
+        1440,
+        633
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "66611ed53b061214784e36468e78628010c5e16e4b5532719885694e5ef291fc"
+    },
+    {
+      "id": "layer-4",
+      "concept": "akari-wo-tsunagu:mountains",
+      "name": "mountains",
+      "label": "Distant mountains",
+      "z": 4,
+      "x": 0,
+      "y": 603,
+      "width": 1440,
+      "height": 477,
+      "offset": 2824160,
+      "count": 686880,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        603,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "74188f946f01551416e0c1fbcba9444cf64ad95c555ffea40b6fb81fb8b165cf"
+    },
+    {
+      "id": "layer-5",
+      "concept": "akari-wo-tsunagu:town",
+      "name": "town",
+      "label": "Sleeping city",
+      "z": 5,
+      "x": 0,
+      "y": 646,
+      "width": 1440,
+      "height": 434,
+      "offset": 3511040,
+      "count": 624960,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        646,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "3aef4672b872c1130f6ecfb185f281f9889f519095974b676814370144c57519"
+    },
+    {
+      "id": "layer-6",
+      "concept": "akari-wo-tsunagu:river",
+      "name": "river",
+      "label": "River at sunrise",
+      "z": 6,
+      "x": 0,
+      "y": 646,
+      "width": 744,
+      "height": 333,
+      "offset": 4136000,
+      "count": 247752,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        646,
+        744,
+        979
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "f91b84e9ed08c65421271de5020c7bb8dd38f8dfd07b8d8b1e707020a48c96f1"
+    },
+    {
+      "id": "layer-7",
+      "concept": "akari-wo-tsunagu:threads-far",
+      "name": "threads-far",
+      "label": "Distant light trails",
+      "z": 7,
+      "x": 28,
+      "y": 656,
+      "width": 1190,
+      "height": 121,
+      "offset": 4383752,
+      "count": 143990,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        28,
+        656,
+        1218,
+        777
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "2431b4ddfd39841aadc02fd8273baaad3ead5e3455171dd7c607974089499185"
+    },
+    {
+      "id": "layer-8",
+      "concept": "akari-wo-tsunagu:lamps-far",
+      "name": "lamps-far",
+      "label": "Distant lights",
+      "z": 8,
+      "x": 17,
+      "y": 648,
+      "width": 1210,
+      "height": 117,
+      "offset": 4527742,
+      "count": 141570,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        17,
+        648,
+        1227,
+        765
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "e1f6c1a610cd3304f50801edea2715dc97a6119dda1425f6685fa4186122a404"
+    },
+    {
+      "id": "layer-9",
+      "concept": "akari-wo-tsunagu:threads-near",
+      "name": "threads-near",
+      "label": "Near light trails",
+      "z": 9,
+      "x": 78,
+      "y": 670,
+      "width": 1280,
+      "height": 305,
+      "offset": 4669312,
+      "count": 390400,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        78,
+        670,
+        1358,
+        975
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "0374c0700193e42cb726b4ba684c055f78809a2c8a76ac8ae5feb1f17f35bf79"
+    },
+    {
+      "id": "layer-10",
+      "concept": "akari-wo-tsunagu:lamps-near",
+      "name": "lamps-near",
+      "label": "Near lights",
+      "z": 10,
+      "x": 42,
+      "y": 743,
+      "width": 1356,
+      "height": 275,
+      "offset": 5059712,
+      "count": 372900,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        42,
+        743,
+        1398,
+        1018
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "b2c3db7b970e6e1999489747c3ee44914ef985b42dd67a0b953b3b37f53f43e4"
+    },
+    {
+      "id": "layer-11",
+      "concept": "akari-wo-tsunagu:hub",
+      "name": "hub",
+      "label": "Hub light",
+      "z": 11,
+      "x": 253,
+      "y": 653,
+      "width": 238,
+      "height": 238,
+      "offset": 5432612,
+      "count": 56644,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        253,
+        653,
+        491,
+        891
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "30423c108e1a80abaf7f0965d7c711a7f5e0bdc7a4220767e977a5eccdac3d6d"
+    },
+    {
+      "id": "layer-12",
+      "concept": "akari-wo-tsunagu:hill",
+      "name": "hill",
+      "label": "Hill",
+      "z": 12,
+      "x": 0,
+      "y": 868,
+      "width": 1440,
+      "height": 212,
+      "offset": 5489256,
+      "count": 305280,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        868,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "4d1aebdd0b282fcdfa74de87179dabfb05a4bc07cc23038ecfcd49950b5fc2d3"
+    },
+    {
+      "id": "layer-13",
+      "concept": "akari-wo-tsunagu:grass-back",
+      "name": "grass-back",
+      "label": "Grass on the hill",
+      "z": 13,
+      "x": 0,
+      "y": 825,
+      "width": 1440,
+      "height": 232,
+      "offset": 5794536,
+      "count": 334080,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        825,
+        1440,
+        1057
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "05b40155d5a3856d90faab092b27f496669430c38b40cad7b2a399c309aa9878"
+    },
+    {
+      "id": "layer-14",
+      "concept": "akari-wo-tsunagu:skirt",
+      "name": "skirt",
+      "label": "Skirt",
+      "z": 14,
+      "x": 863,
+      "y": 917,
+      "width": 303,
+      "height": 163,
+      "offset": 6128616,
+      "count": 49389,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        863,
+        917,
+        1166,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "bda73c838414d9e7edc1aa292cba3f27853b47989b3568320d41e609674b21c3"
+    },
+    {
+      "id": "layer-15",
+      "concept": "akari-wo-tsunagu:body",
+      "name": "body",
+      "label": "Body and clothes",
+      "z": 15,
+      "x": 879,
+      "y": 699,
+      "width": 309,
+      "height": 306,
+      "offset": 6178005,
+      "count": 94554,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        879,
+        699,
+        1188,
+        1005
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "5cc7623d9c8b1acf7060f73bef9510b895e386f6fa0fa7e36d3193f98b4c9f0c"
+    },
+    {
+      "id": "layer-16",
+      "concept": "akari-wo-tsunagu:collar",
+      "name": "collar",
+      "label": "Sailor collar",
+      "z": 16,
+      "x": 891,
+      "y": 705,
+      "width": 242,
+      "height": 144,
+      "offset": 6272559,
+      "count": 34848,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        891,
+        705,
+        1133,
+        849
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "80e234d38b92238b3d697880506dabcee19c429530b6fe872d4f4b5145e71687"
+    },
+    {
+      "id": "layer-17",
+      "concept": "akari-wo-tsunagu:arm",
+      "name": "arm",
+      "label": "Outstretched arm",
+      "z": 17,
+      "x": 659,
+      "y": 602,
+      "width": 242,
+      "height": 198,
+      "offset": 6307407,
+      "count": 47916,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        659,
+        602,
+        901,
+        800
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "fd028d74529b80c31d40f4e43fddf213c9dad771095d2546b46f88810d21b5eb"
+    },
+    {
+      "id": "layer-18",
+      "concept": "akari-wo-tsunagu:link",
+      "name": "link",
+      "label": "Connecting thread",
+      "z": 18,
+      "x": 368,
+      "y": 578,
+      "width": 304,
+      "height": 199,
+      "offset": 6355323,
+      "count": 60496,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        368,
+        578,
+        672,
+        777
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "4f8564f47af5567cf71ae975254d243c59649bd668895f0150f222ddc6981a0e"
+    },
+    {
+      "id": "layer-19",
+      "concept": "akari-wo-tsunagu:hand-light",
+      "name": "hand-light",
+      "label": "Light in hand",
+      "z": 19,
+      "x": 540,
+      "y": 470,
+      "width": 256,
+      "height": 256,
+      "offset": 6415819,
+      "count": 65536,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        540,
+        470,
+        796,
+        726
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "38f116acd0bc871f1b1a309f4f687d916f490d68408f7abf1d07081e43f20d3c"
+    },
+    {
+      "id": "layer-20",
+      "concept": "akari-wo-tsunagu:hair-wind-1",
+      "name": "hair-wind-1",
+      "label": "Wind 1",
+      "z": 20,
+      "x": 555,
+      "y": 447,
+      "width": 419,
+      "height": 92,
+      "offset": 6481355,
+      "count": 38548,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        555,
+        447,
+        974,
+        539
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "e04ce092379a244832997173a1490588c9b70b29c61ab59edca1e4772bb8e522"
+    },
+    {
+      "id": "layer-21",
+      "concept": "akari-wo-tsunagu:hair-wind-2",
+      "name": "hair-wind-2",
+      "label": "Wind 2",
+      "z": 21,
+      "x": 485,
+      "y": 547,
+      "width": 464,
+      "height": 78,
+      "offset": 6519903,
+      "count": 36192,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        485,
+        547,
+        949,
+        625
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "f8b13d0b90abbcd7a762b40c9524a1adc78d4e7da271e0a4862de1077be075b7"
+    },
+    {
+      "id": "layer-22",
+      "concept": "akari-wo-tsunagu:hair-wind-3",
+      "name": "hair-wind-3",
+      "label": "Wind 3",
+      "z": 22,
+      "x": 505,
+      "y": 669,
+      "width": 432,
+      "height": 76,
+      "offset": 6556095,
+      "count": 32832,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        505,
+        669,
+        937,
+        745
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "b3e046417af96afc33b24628e92aa8683a53593bb5fb1b5c08a0258ed759d225"
+    },
+    {
+      "id": "layer-23",
+      "concept": "akari-wo-tsunagu:hair-wind-4",
+      "name": "hair-wind-4",
+      "label": "Wind 4",
+      "z": 23,
+      "x": 545,
+      "y": 776,
+      "width": 370,
+      "height": 119,
+      "offset": 6588927,
+      "count": 44030,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        545,
+        776,
+        915,
+        895
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "50bdf16db329e547c3c90959f76ca852f3428900ac1dcb91d1499b1f675e6eba"
+    },
+    {
+      "id": "layer-24",
+      "concept": "akari-wo-tsunagu:hair-wind-5",
+      "name": "hair-wind-5",
+      "label": "Wind 5",
+      "z": 24,
+      "x": 625,
+      "y": 870,
+      "width": 256,
+      "height": 121,
+      "offset": 6632957,
+      "count": 30976,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        625,
+        870,
+        881,
+        991
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "4ced7dc95317aff35a0c7671f1d5d107adfde0a36c011870813b79197797aade"
+    },
+    {
+      "id": "layer-25",
+      "concept": "akari-wo-tsunagu:hair-back",
+      "name": "hair-back",
+      "label": "Back hair",
+      "z": 25,
+      "x": 715,
+      "y": 445,
+      "width": 446,
+      "height": 574,
+      "offset": 6663933,
+      "count": 256004,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        715,
+        445,
+        1161,
+        1019
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "a4646ed5eaefc515d3b5de3dff47838362e45f654835bf3521a2faebdc77a335"
+    },
+    {
+      "id": "layer-26",
+      "concept": "akari-wo-tsunagu:hair-stray",
+      "name": "hair-stray",
+      "label": "Loose strands",
+      "z": 26,
+      "x": 469,
+      "y": 499,
+      "width": 722,
+      "height": 386,
+      "offset": 6919937,
+      "count": 278692,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        469,
+        499,
+        1191,
+        885
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "a3dda059e65dd9e414cd81d2afa0c194d977ac8c06a4bbe8d018637f7e39983b"
+    },
+    {
+      "id": "layer-27",
+      "concept": "akari-wo-tsunagu:ahoge",
+      "name": "ahoge",
+      "label": "Cowlick",
+      "z": 27,
+      "x": 891,
+      "y": 379,
+      "width": 241,
+      "height": 76,
+      "offset": 7198629,
+      "count": 18316,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        891,
+        379,
+        1132,
+        455
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "4099397bba6be4cb5a6b73d217009ed17a13137471bf8c3af48c5df631224ade"
+    },
+    {
+      "id": "layer-28",
+      "concept": "akari-wo-tsunagu:grass-front",
+      "name": "grass-front",
+      "label": "Foreground grass",
+      "z": 28,
+      "x": 0,
+      "y": 937,
+      "width": 1440,
+      "height": 143,
+      "offset": 7216945,
+      "count": 205920,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        937,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "4dda048e773b7c4a2e58943f5a7128e25711e4315539578e5c5d310dcd9132b8"
+    },
+    {
+      "id": "layer-29",
+      "concept": "akari-wo-tsunagu:dust",
+      "name": "dust",
+      "label": "Light particles",
+      "z": 29,
+      "x": 50,
+      "y": 377,
+      "width": 1390,
+      "height": 703,
+      "offset": 7422865,
+      "count": 977170,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        50,
+        377,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "dc1a643fd27e29a15f74013427e6eb2648b7013a7ea67cd1c064b09c4900fdbd"
+    },
+    {
+      "id": "layer-30",
+      "concept": "ai:star-30",
+      "name": "star-30",
+      "label": "AI Star",
+      "x": 1145,
+      "y": 136,
+      "width": 109,
+      "height": 109,
+      "opacity": 1,
+      "visible": true,
+      "z": 30,
+      "offset": 8400035,
+      "count": 11881,
+      "support": [
+        1145,
+        136,
+        1254,
+        245
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "bff558233461231f43fdaae7de8b4599965b4774f7c2bd6ee7df1e8f81414567"
+    }
+  ],
+  "appearance": {
+    "file": "appearance.bin.gz",
+    "rawBytes": 33647664,
+    "rawSHA256": "21ab21a48ecc12c53fb30c03528fd5993bab2a3524ad6ec7442447fd4662785d",
+    "sha256": "72763aebcef9420453b97ae45fb28a71fdab2ca57e5bbc9d7dd727d236d93c2d",
+    "packedBytes": 4573786
+  }
+}

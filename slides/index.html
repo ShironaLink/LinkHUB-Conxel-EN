@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title> Conxel </title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#10253a;--night:#08182c;--paper:#faf7ef;--orange:#bd421e;--gold:#ffb772;--teal:#006d70}
+body{background:#030911;overflow:hidden;font:32px/1.5 "Hiragino Sans","Yu Gothic Medium","Meiryo",sans-serif;color:var(--ink);font-feature-settings:"palt";letter-spacing:.025em}
+#deck{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--zoom,1))}
+.slide{--key:var(--orange);--sub:#4c6172;--rule:#11283c33;position:relative;display:none;overflow:hidden;width:1920px;height:1080px;padding:56px 96px;background:var(--paper);isolation:isolate}
+.slide.on{display:block}
+.dark{background:var(--night);color:#fffaf1;--key:var(--gold);--sub:#c0d4e6;--rule:#ffffff40}
+h1,h2,h3,b,strong{font-weight:700}
+h2{font-size:66px;line-height:1.27;letter-spacing:.012em;margin:20px 0 36px}
+h3{font-size:41px;line-height:1.38}
+em{color:var(--key);font-style:normal;font-weight:700}
+small{font-size:26px;color:var(--sub)}
+header{display:flex;align-items:center;gap:20px;font-size:24px;letter-spacing:.12em;font-weight:bold;color:var(--sub)}
+header:before{content:"";width:37px;height:36px;background:currentColor;clip-path:polygon(0 29%,50% 0,100% 29%,50% 56%,0 29%,0 41%,50% 68%,100% 41%,100% 53%,50% 81%,0 53%,0 65%,50% 92%,100% 65%,100% 76%,50% 100%,0 76%);color:var(--key)}
+header b{font:700 24px/1 "Helvetica Neue",sans-serif;letter-spacing:.16em;color:var(--key);border-right:2px solid var(--rule);padding-right:21px}
+footer{position:absolute;bottom:30px;left:96px;right:96px;display:flex;align-items:center;justify-content:flex-end;gap:32px;color:var(--sub);font-size:24px}
+footer span{font:500 23px/1.4 "Helvetica Neue",sans-serif;letter-spacing:.09em;margin-right:auto;font-feature-settings:"tnum"}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule);padding:4px 0}
+a:after{content:" ↗";color:var(--key);font-family:"Helvetica Neue",sans-serif}
+a:hover,a:focus-visible{color:var(--key);border-color:currentColor}
+figure{position:relative;overflow:hidden}
+video,img,svg{display:block}
+video,.poster,figure>img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
+.poster{display:none}
+.bleed{position:absolute;inset:0;z-index:-2}
+.shade{position:absolute;inset:0;z-index:-1}
+.cover .bleed{--pos:50% 35%}
+.cover .shade{background:linear-gradient(0deg,#041125 0%,#041125eb 16%,#04112599 29%,transparent 45%)}
+.cover article{position:absolute;bottom:76px;left:0;width:100%;text-align:center;text-shadow:0 3px 14px #031021}
+.cover h1{font-size:117px;letter-spacing:.01em;line-height:1.24}
+.cover h1 span{font:500 66px Georgia,serif;letter-spacing:.02em;color:#ffe2b0}
+.cover p{font-size:49px;font-weight:600}
+.cover small{display:block;margin-top:8px;font-size:31px;color:#ffe2b0}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.comparison figure{background:#102641;height:452px}
+.comparison img{object-position:50% 50%}
+.comparison h3{margin:20px 0 4px}
+.comparison p,.details{color:var(--sub)}
+.comparison svg{width:100%;height:100%}
+.takeaway{margin-top:30px;border-top:2px solid var(--rule);padding-top:22px;font-size:40px;font-weight:bold}
+.plate{position:absolute;left:96px;top:277px;width:604px;height:604px}
+.diagram{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.point{position:absolute;top:299px;left:118px;background:#071a30e8;color:white;padding:8px 20px;font:27px/1.5 monospace}
+.example{position:absolute;left:96px;top:911px;font-size:32px}
+.layers{position:absolute;top:290px;left:1315px;display:grid;grid-template-rows:repeat(4,140px);width:509px}
+.layers div{display:flex;flex-direction:column;justify-content:center}
+.layers b{font-size:42px;line-height:1.4}
+.layers p{color:var(--sub);font-size:28px}
+.layers div:nth-child(3) b{color:var(--orange)}
+.core h2{font-size:50px;margin-bottom:10px}
+.core .definition{font-size:34px}
+.core .key-label{position:absolute;left:1315px;top:256px;color:var(--sub);font-size:24px;letter-spacing:.12em}
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:48px 0 0}
+.triptych figure{height:716px}
+.triptych figcaption{position:absolute;inset:auto 0 0;padding:110px 0 25px;text-align:center;background:linear-gradient(transparent,#051325ee 66%);font-size:48px;font-weight:bold}
+.triptych small{display:block;color:#fffaf1;font-weight:500;font-size:28px}
+.triptych figure:nth-child(1){--pos:16% 50%}
+.triptych figure:nth-child(2) video,.triptych figure:nth-child(2) img{position:absolute;width:2048px;height:auto;left:-812px;top:-248px}
+.triptych figure:nth-child(3){--pos:58% 50%}
+.triptych figure:nth-child(3) small{font-size:24px}
+.ocean .shade{background:linear-gradient(transparent 51%,#03152bb0 72%,#021329eb)}
+.ocean article{position:absolute;left:96px;bottom:132px}
+.ocean h2{font-size:83px;margin:16px 0}
+.ocean p{font-size:36px}
+.ocean small{font-size:28px;letter-spacing:.1em}
+.film h2{margin:6px 0 15px;display:flex;align-items:baseline;justify-content:space-between}
+.film h2 small{font-weight:500;font-size:29px}
+.film figure{height:720px;width:1280px;margin:auto}
+.film footer,.mint footer{bottom:20px}
+.film p{text-align:center;margin-top:14px;font-size:35px}
+.mint{background:#142b33}
+.mint h2{margin:6px 0 12px}
+.mint figure{width:1180px;height:636px;margin:0 auto}
+.mint figcaption{position:absolute;inset:0 0 auto;display:grid;grid-template-columns:1fr 1fr;background:#142b33;text-align:center;font-size:29px;line-height:48px;font-weight:bold}
+.mint figcaption span:last-child{color:var(--gold)}
+.mint p{text-align:center;margin-top:13px}
+.mint .formats{font-size:26px;margin-top:5px;color:var(--sub)}
+.flow{display:grid;grid-template-columns:460px 128px 552px 128px 460px;align-items:center;text-align:center;margin-top:40px}
+.flow article{height:409px;display:grid;align-content:center;justify-items:center;gap:9px}
+.flow svg,.flow figure{width:330px;height:216px;margin-bottom:21px}
+.flow p{color:var(--sub)}
+.flow .save svg{width:500px}
+.flow .save{background:#e7f2ef;color:var(--teal);border-block:3px solid}
+.flow i{height:2px;background:var(--ink);position:relative;margin:0 25px}
+.flow i:after{content:"";position:absolute;right:0;top:-9px;width:18px;height:18px;border:solid var(--ink);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.flow-note{text-align:center;margin-top:61px;font-size:37px;line-height:1.85}
+.limit-grid{display:grid;grid-template-columns:690px 1fr;gap:82px;margin-top:53px}
+.arc{height:520px}
+.arc img{width:1900px;height:auto;position:absolute;top:-280px;left:-42px}
+.arc svg{position:absolute;inset:0}
+.limit-grid figcaption{margin-top:21px}
+.limit-grid article{border-top:1px solid var(--rule);padding:23px 0 26px}
+.limit-grid h3{font-size:38px;margin-bottom:5px}
+.limit-grid p{color:var(--sub)}
+.limit-grid small,.uses small{color:var(--key);font-weight:bold;display:block;margin-bottom:6px}
+.uses-grid{display:grid;grid-template-columns:620px 385px minmax(0,1fr);gap:30px;margin-top:48px}
+.uses-grid h3{font-size:38px;margin-bottom:20px}
+.uses-grid figure{height:334px}
+.uses-grid article:first-child video,.uses-grid article:first-child img{object-fit:contain}
+.uses-grid article:last-child figure{--pos:85% 50%}
+.uses-grid .scenes{display:grid;grid-template-rows:repeat(3,108px);gap:5px;background:none}
+.scenes video,.scenes img{min-height:0;min-width:0}
+.uses-grid p{margin-top:25px}
+.uses-grid .scenes+p small{display:block;margin-top:8px;color:var(--sub);font-size:24px;font-weight:500;letter-spacing:0}
+.uses-grid article:last-child p{font-size:32px;letter-spacing:0}
+.uses aside{border-top:1px solid var(--rule);padding-top:18px;margin-top:42px;color:var(--sub);font-size:28px}
+.uses small{display:inline;margin-right:15px}
+.future .bleed{left:auto;width:936px;--pos:50% 78%}
+.future .shade{background:linear-gradient(90deg,#08182c 50%,#08182cce 56%,#08182c45 76%),linear-gradient(0deg,#051525bb,transparent 28%,transparent 66%,#08182c99)}
+.future h2{font-size:69px;margin-top:48px}
+.future article{width:1020px;margin-top:55px;line-height:1.8;font-size:35px}
+.future h3{color:var(--gold);margin:36px 0 9px}
+.future aside{position:absolute;bottom:117px;width:957px;padding-top:19px;border-top:1px solid var(--rule);font-size:30px;color:var(--sub);line-height:1.65}
+.showcase{display:flex;gap:16px;margin-top:30px}
+.showcase a{flex:1;min-width:0;font-size:28px;font-weight:bold;padding-bottom:12px;letter-spacing:0;border:none}
+.showcase a:after{content:none}
+.showcase span:after{content:" ↗";color:var(--key);font-family:"Helvetica Neue",sans-serif}
+.showcase small{display:block;font-size:25px;font-weight:500}
+.showcase img{width:100%;height:180px;object-fit:cover;margin-bottom:11px}
+.showcase a:nth-child(4) img{object-position:50% 75%}
+.showcase a:last-child img{object-fit:contain}
+.showcase+h3{border-top:2px solid var(--rule);padding-top:17px;margin:15px 0 16px;font-size:36px}
+.credits{display:grid;grid-template-columns:1fr 1fr;gap:17px 70px;font-size:30px}
+.credits b{display:block;color:var(--teal);margin-bottom:3px}
+.byline{font-size:28px;color:var(--sub);margin-top:20px}
+.numbers{font-feature-settings:"tnum";letter-spacing:0}
+.measure{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:42px}
+.measure article{border-top:2px solid var(--rule);padding-top:26px}
+.measure h3{margin-bottom:19px}
+.measure p{margin:19px 0 30px}
+.measure strong{font:600 56px/1.25 "Helvetica Neue",sans-serif;color:var(--teal)}
+.measure .timing{display:flex;align-items:center;gap:27px;margin:24px 0}
+.measure h3 small{font-weight:500}
+.measure+aside{border-top:2px solid var(--rule);padding-top:18px;margin-top:10px;font-size:26px}
+table{border-collapse:collapse;width:100%;font-size:34px}
+td,th{padding:20px 0;border-bottom:1px solid var(--rule);text-align:left;font-weight:500}
+td:last-child,th:last-child{text-align:right}
+td:last-child{font:600 44px/1.3 "Helvetica Neue",sans-serif;color:var(--teal)}
+.score table{margin:40px 0 53px}
+.score td{padding:22px 0;font-size:40px}
+.score td:last-child{font-size:58px}
+.score th{font-size:28px;color:var(--sub)}
+.score aside{font-size:35px;line-height:1.7}
+.sources dl{margin-top:38px;display:grid;grid-template-columns:650px 1fr}
+.sources dt,.sources dd{border-top:1px solid var(--rule);padding:21px 0;line-height:1.65}
+.sources dt{font-weight:bold;font-size:34px}
+.sources dd{color:var(--sub)}
+.sources aside{margin-top:32px;font-size:29px}
+@page{size:1920px 1080px;margin:0}
+@media print{
+ html,body{width:1920px;height:auto;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #deck{position:static;transform:none;height:auto}
+ .slide,.slide.on{display:block;break-after:page;break-inside:avoid}
+ .slide:last-child{break-after:auto}
+ video{display:none!important}
+ .poster{display:block}
+}
+body{font-family:Arial,sans-serif}h1,h2,h3,b,strong{letter-spacing:0}p,small,td,h2,h3{word-break:normal;overflow-wrap:normal;text-wrap:pretty} </style>
+</head>
+<body>
+<main id="deck">
+<section class="slide dark cover" data-title="Conxel">
+<figure class="bleed"><video src="assets/hook_night.mp4" autoplay muted loop playsinline poster="assets/hook_night.jpg"></video></figure><div class="shade"></div>
+<article><h1> Conxel </h1>
+<p> Hide just the goldfish. </p>
+<small> Each pixel knows which part of the picture it belongs to. </small></article>
+<footer><a href="../works/night_swimmer/viewer.html" target="_blank" rel="noopener"> Night Swimmer </a></footer>
+</section>
+
+<section class="slide" data-title="Painting together">
+<header><b>CONXEL</b> Two ways to store an image </header>
+<h2> How can people and AI paint on the same canvas? </h2>
+<div class="comparison">
+<article>
+<figure>
+<svg viewBox="0 0 848 452" role="img"><title> A goldfish drawn with circles, paths and control points </title>
+<defs><pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#a1d9fe" opacity=".19"/></pattern></defs>
+<rect width="848" height="452" fill="url(#grid)"/>
+<g stroke="#ffd595" stroke-width="3">
+<path d="M365 155Q485 3 632 76Q513 84 493 190" fill="#e75e36"/>
+<path d="M496 212Q650 65 758 120Q644 135 623 208Q676 281 779 281Q631 377 496 212" fill="#fc8951"/>
+<path d="M107 263Q261 14 517 213Q308 410 107 263Z" fill="#ffad59"/>
+<path d="M316 251Q438 243 507 357Q354 356 316 251Z" fill="#ec623e"/>
+<circle cx="210" cy="212" r="28" fill="#1c273d" stroke-width="9"/>
+</g>
+<g fill="#baf8f0" stroke="#baf8f0" stroke-width="3">
+<path d="M107 263L261 14 517 213 308 410Z" stroke-dasharray="9 8" fill="none"/>
+<circle cx="261" cy="14" r="7"/><circle cx="308" cy="410" r="7"/>
+<rect x="98" y="254" width="18" height="18"/><rect x="508" y="204" width="18" height="18"/>
+</g></svg>
+</figure>
+<h3> Vector drawings (SVG) </h3>
+<p> You can select lines and circles. <br> Fine detail has no per-pixel labels. </p>
+</article>
+<article><figure><img src="assets/hair_gust183.jpg" alt="Wind lifts white hair on the ice in Ice Shore."></figure>
+<h3> Generated images </h3>
+<p> Flatten Ice Shore into a single image <br> and you lose the labels for hair and sky. </p></article>
+</div>
+<p class="takeaway"> We want people and AI to know <em>“this pixel belongs to the tail”</em> as they paint together. </p>
+<footer></footer>
+</section>
+
+<section class="slide core" data-title="Pixel data">
+<header><b>CONXEL</b> How it works </header>
+<h2> Four things a pixel can tell us </h2>
+<p class="definition"> Pick a point. A person or a program can read which parts overlap there. </p>
+<img class="plate" src="assets/pixel_crop.png" alt="Detail at the base of the goldfish’s tail">
+<div class="point"> Pixel (855, 345) </div>
+<svg class="diagram" viewBox="0 0 1920 1080" role="img">
+<title> A point at the base of the tail reveals color, depth, part and motion data </title>
+<defs>
+<linearGradient id="amber" x2=".9" y2=".7"><stop stop-color="#ffcd60"/><stop offset="1" stop-color="#f15a31"/></linearGradient>
+<linearGradient id="aqua" x2=".9" y2=".7"><stop stop-color="#7ce2ca"/><stop offset="1" stop-color="#128490"/></linearGradient>
+<linearGradient id="blue" x2=".9" y2=".7"><stop stop-color="#80a9dd"/><stop offset="1" stop-color="#274d84"/></linearGradient>
+<linearGradient id="coral" x2=".9" y2=".7"><stop stop-color="#ff9473"/><stop offset="1" stop-color="#c03829"/></linearGradient>
+<g id="slab"><path d="M-222 0V16L0 104 222 16V0L0 86Z" fill="currentColor"/><path d="M-222 0 0 -88 222 0 0 89Z" stroke="#fff" stroke-width="3"/><path d="M-222 0V16L0 104V89Z" fill="#fff" opacity=".2"/></g>
+</defs>
+<path d="M398 579H751L860 500" fill="none" stroke="#fff" stroke-width="12"/>
+<path d="M398 579H751L860 500" fill="none" stroke="#10253a" stroke-width="5"/>
+<circle cx="398" cy="579" r="23" fill="none" stroke="#fff" stroke-width="8"/><circle cx="398" cy="579" r="11" fill="#10253a"/>
+<g transform="translate(1045 360) scale(.84) translate(-1045 -325)">
+<path d="M823 325V823M1267 325V823M1045 237V909" stroke="#74869c" stroke-dasharray="7 8" stroke-width="2"/>
+<g transform="translate(1045 823)">
+<use href="#slab" fill="url(#blue)" color="#143b68"/>
+<g fill="none" stroke="white" stroke-width="6"><ellipse cx="-88" cy="10" rx="21" ry="10"/><path d="M-58 6Q-12 -34 84 -6M60 -28 92 -4 53 4"/></g>
+</g>
+<g transform="translate(1045 657)">
+<use href="#slab" fill="url(#coral)" color="#97342a"/>
+<path fill="white" d="M-106 7Q-61 -29 2 -4Q57 -42 108 -28Q61 -9 56 1Q69 18 111 26Q56 41 2 6Q-65 32 -106 7Z"/><circle cx="-75" cy="3" r="5" fill="#be442b"/>
+</g>
+<g transform="translate(1045 491)">
+<use href="#slab" fill="url(#aqua)" color="#0e5d6a"/>
+<path d="M-88 9 0 43 88 9M-88 -7 0 27 88 -7" stroke="white" stroke-width="5" fill="none"/>
+<path d="M-88 -23 0 -54 88 -23 0 10Z" fill="#fff"/>
+</g>
+<g transform="translate(1045 325)">
+<use href="#slab" fill="url(#amber)" color="#bc4725"/>
+<path d="M-117 0 -63 -22 -9 0 -63 22Z" fill="#fff4c3"/><path d="M-54 0 0 -22 54 0 0 22Z" fill="#ffba45"/><path d="M9 0 63 -22 117 0 63 22Z" fill="#d73918"/>
+</g>
+<path d="M1278 325h60M1278 491h60M1278 657h60M1278 823h60" stroke="#8493a0" stroke-width="3"/>
+</g>
+</svg>
+<b class="key-label"> Anatomy of a Conxel pixel </b>
+<div class="layers">
+<div><b> Color </b><p> Surface color, opacity and hidden color </p></div>
+<div><b> Depth </b><p> Layer order </p></div>
+<div><b> Part </b><p> Here, the goldfish’s tail </p></div>
+<div><b> Motion </b><p> Positions before and after movement </p></div>
+</div>
+<p class="example"> This point belongs to <em>the goldfish’s tail.</em> The scales and sky behind it have their own layers. </p>
+<footer><a href="../works/night_swimmer/viewer.html" target="_blank" rel="noopener"> Night Swimmer </a></footer>
+</section>
+
+<section class="slide dark" data-title="Examples">
+<header><b>CONXEL</b> Live examples </header>
+<h2> Choose what to hide, move or illuminate </h2>
+<div class="triptych">
+<figure><video src="assets/demo_hide.mp4" autoplay muted loop playsinline poster="assets/demo_hide.jpg"></video><figcaption> Hide the cat <small> The town behind it stays visible. </small></figcaption></figure>
+<figure><video src="assets/demo_move.mp4" autoplay muted loop playsinline poster="assets/demo_move.jpg"></video><figcaption> Move the hair <small> Wind lifts just the hair. </small></figcaption></figure>
+<figure><video src="assets/demo_light_tide.mp4" autoplay muted loop playsinline poster="assets/demo_light_tide.jpg"></video><figcaption> Shift the light <small> Jellyfish and sparks drift independently. </small></figcaption></figure>
+</div>
+<footer><a href="../works/night_swimmer/viewer.html" target="_blank" rel="noopener"> Night Swimmer </a><a href="assets/demo_move.mp4" target="_blank" rel="noopener"> Backlit Sea </a><a href="../media/videos/light_three_scenes_tide.mp4" target="_blank" rel="noopener"> Breathing Tide </a></footer>
+</section>
+
+<section class="slide dark ocean" data-title="Light">
+<figure class="bleed"><video src="assets/sea_light.mp4" autoplay muted loop playsinline poster="assets/sea_light.jpg"></video></figure><div class="shade"></div>
+<article><small> Whales and Light / 60-second loop </small>
+<h2> Only the shafts of light move. </h2>
+<p> The original and the resting frame match <em>pixel for pixel</em>. The 60-second loop also has <em>zero differences</em> at the seam.</p></article>
+<footer><a href="../media/videos/light_whales_sea.mp4" target="_blank" rel="noopener"> Whales and Light </a></footer>
+</section>
+
+<section class="slide film" data-title="Wind">
+<header><b>CONXEL</b> Wind / A single strand </header>
+<h2> Wind catches a single strand <small> A fine white hair in Indigo Tide </small></h2>
+<figure><video src="assets/hair_single.mp4" autoplay muted loop playsinline poster="assets/hair_single.jpg"></video></figure>
+<p> When we recombined the layers at rest in all 30 test images, <em>every pixel matched</em> the original. </p>
+<footer><a href="../media/videos/wind_hair_gust.mp4" target="_blank" rel="noopener"> Wind in the hair </a><a href="../media/videos/wind_hair_single_strand.mp4" target="_blank" rel="noopener"> One strand </a></footer>
+</section>
+
+<section class="slide dark mint" data-title="Mint">
+<header><b>CONXEL</b> Character study / Mikazuki Mint </header>
+<h2> Six seconds of video become editable expressions </h2>
+<figure><video src="assets/mint_compare.mp4" autoplay muted loop playsinline poster="assets/mint_compare.jpg"></video>
+<figcaption><span> Source video (Grok) </span><span> Animated parts (GENSHI) </span></figcaption></figure>
+<p> On the left, Grok’s video plays a fixed sequence. <br> On the right, the model uses <em>33 layers and 38 controls.</em> In GENSHI you can change the head angle and expression. </p>
+<p class="formats"> Edit the art as a layered PSD or animate the INX model in GENSHI. </p>
+<footer><a href="assets/mint_compare.mp4" target="_blank" rel="noopener"> View clip </a><a href="assets/mint_compare.mp4" target="_blank" rel="noopener"> Compare </a></footer>
+</section>
+
+<section class="slide" data-title="Diffusion">
+<header><b>CONXEL</b> Diffusion experiments </header>
+<h2> Recording parts before the first colors appear </h2>
+<p> A finished image retains only the colors. <br> We paused the diffusion pipeline just before decoding to record the parts. </p>
+<div class="flow">
+<article>
+<svg viewBox="0 0 330 216" role="img"><title> Dots represent intermediate features </title>
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="4" fill="#bccbd2"/></pattern>
+<pattern id="dense" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="6" fill="#214661"/></pattern>
+<path id="strand" d="M20 208Q51 74 192 50Q282 34 322 3Q283 57 198 76Q73 108 20 208Z"/>
+</defs>
+<rect width="330" height="216" fill="url(#dots)"/><use href="#strand" fill="url(#dense)"/>
+<use href="#strand" transform="translate(47 69) scale(.79)" fill="url(#dense)"/>
+</svg>
+<h3> Generation </h3><p> Latent features before decoding </p>
+</article><i></i>
+<article class="save">
+<svg viewBox="-85 0 500 216" role="img"><title> Separate the hair from the surface behind it </title>
+<path d="M33 143 208 77 306 124 130 197Z" fill="#76c0b5" stroke="#006d70" stroke-width="3"/>
+<path d="M33 143V75M306 124V56M130 197V129" stroke="#006d70" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M33 75 208 9 306 56 130 129Z" fill="#fff" stroke="#006d70" stroke-width="3"/>
+<path d="M61 86Q125 35 253 33Q153 49 99 113Z" fill="#e56d38"/>
+<g fill="#10253a" font-size="28" font-weight="700">
+<path d="M-12 32H55L109 72M320 175H268L210 142" stroke="#10253a" stroke-width="2" fill="none"/>
+<circle cx="109" cy="72" r="4"/><circle cx="210" cy="142" r="4"/>
+<text x="-26" y="42" text-anchor="end"> Hair </text><text x="330" y="185"> Base </text>
+</g>
+</svg>
+<h3> Save estimates </h3><p> Parts and hidden colors </p>
+</article><i></i>
+<article>
+<svg viewBox="0 0 330 216" role="img"><title> Hair after decoding </title>
+<rect width="330" height="216" fill="#143b5d"/><use href="#strand" fill="#fbac66"/><use href="#strand" transform="translate(47 69) scale(.79)" fill="#ffdba3"/>
+</svg>
+<h3> Resume </h3><p> The first colors appear </p>
+</article>
+</div>
+<p class="flow-note"> We assigned hair pixels with <em>an external estimator</em> that runs alongside the model. <br> It finds nearby hair more reliably than distant strands and ornaments. See the appendix. </p>
+<footer><a href="../paper/conxel_paper.md" target="_blank" rel="noopener"> Read the report </a></footer>
+</section>
+
+<section class="slide" data-title="Limits">
+<header><b>CONXEL</b> Limitations </header>
+<h2> A perfect match can hide a missing strand </h2>
+<div class="limit-grid">
+<div>
+<figure class="arc"><img src="assets/demo_move.jpg" alt="Fine white hair in Backlit Sea">
+<svg viewBox="0 0 690 520"><circle cx="249" cy="304" r="75" stroke="#10233b" stroke-width="10" fill="none"/><circle cx="249" cy="304" r="75" stroke="#ffe4a0" stroke-width="6" fill="none"/></svg></figure>
+<figcaption><small> Backlit Sea </small> See the white arc in the circle. <br> In the hair layer, <em>the arc vanished.</em><br> It belonged to another layer. </figcaption>
+</div>
+<div>
+<article><h3> Hidden colors are estimates </h3><p> We cannot see the skin behind the hair. </p></article>
+<article><h3> Small details are difficult </h3><p> Even scenes without people can trigger false positives. </p></article>
+<article><h3> The AI chose its own test points </h3><p> We had no independent ground truth. </p></article>
+<article><small> Artist’s hypothesis / untested </small><p> Drawing entirely in code makes it hard to match <br> the fine detail of a diffusion model. </p></article>
+</div>
+</div><footer></footer>
+</section>
+
+<section class="slide dark uses" data-title="Applications">
+<header><b>CONXEL</b> Applications </header>
+<h2> Animate an image or take turns painting </h2>
+<div class="uses-grid">
+<article><h3> Editable parts </h3><figure><video src="assets/mint_compare.mp4" autoplay muted loop playsinline poster="assets/mint_compare.jpg"></video></figure><p> Turn an image or clip <br> into parts like Mint’s. </p></article>
+<article><h3> Moving scenery </h3><figure class="scenes"><video src="assets/bg_rain.mp4" autoplay muted loop playsinline poster="assets/bg_rain.jpg"></video><video src="assets/bg_desert.mp4" autoplay muted loop playsinline poster="assets/bg_desert.jpg"></video><video src="assets/bg_rooftop.mp4" autoplay muted loop playsinline poster="assets/bg_rooftop.jpg"></video></figure><p> Animate rain or light <br> in a still landscape. <small> Rainy Alley, Desert Ruins and Night Rooftop </small></p></article>
+<article><h3> Conxel Paint </h3><figure><video src="assets/paint_demo.mp4" autoplay muted loop playsinline poster="assets/paint_demo.jpg"></video></figure><p> Paint and save. <br><em>→</em> Add an AI Star layer in code. <br><em>→</em> Reopen and keep painting. </p></article>
+</div>
+<aside><small> Artist’s hypothesis / untested </small> Per-pixel control may also suit pixel art. </aside>
+<footer><a href="../media/videos/background_rain_alley_codex_vs_conxel.mp4" target="_blank" rel="noopener"> Rainy Alley </a><a href="../media/videos/background_desert_ruins_codex_vs_conxel.mp4" target="_blank" rel="noopener"> Desert Ruins </a><a href="../media/videos/background_night_rooftop_codex_vs_conxel.mp4" target="_blank" rel="noopener"> Night Rooftop </a><a href="../app/index.html" target="_blank" rel="noopener"> Conxel Paint </a></footer>
+</section>
+
+<section class="slide dark future" data-title="Outlook">
+<figure class="bleed"><video src="assets/hair_gust183.mp4" autoplay muted loop playsinline poster="assets/hair_gust183.jpg"></video></figure><div class="shade"></div>
+<header><b>CONXEL</b> Outlook </header>
+<h2> Where does a still image end and a video begin? </h2>
+<article>
+<h3> What if AI could recognize finer details? </h3>
+<p> Could it separate distant strands from tiny ornaments <br> and move each part as requested? </p>
+<h3> What if it could move pixels in real time? </h3>
+<p> If a picture responds to every request for movement, <br> would we still call it a still image? </p>
+</article>
+<aside><em> Requirements</em> Accurate part labels, continuous fine lines and rendering fast enough to respond to input. </aside>
+<footer></footer>
+</section>
+
+<section class="slide" data-title="Explore">
+<header><b>CONXEL</b> Explore </header>
+<h2> Try it yourself </h2>
+<nav class="showcase">
+<a href="../app/index.html" target="_blank" rel="noopener"><img src="assets/paint_demo.jpg" alt=""><span> Conxel Paint </span><small> Take turns </small></a>
+<a href="../works/night_swimmer/viewer.html" target="_blank" rel="noopener"><img src="assets/night_full.jpg" alt=""><span> Night Swimmer </span><small> Hide the fish or cat </small></a>
+<a href="../media/videos/light_whales_sea.mp4" target="_blank" rel="noopener"><img src="assets/sea_light.jpg" alt=""><span> Whales and Light </span><small> Watch the rays </small></a>
+<a href="../media/videos/wind_hair_gust.mp4" target="_blank" rel="noopener"><img src="assets/hair_gust183.jpg" alt=""><span> Wind in the hair </span><small> Watch the wind </small></a>
+<a href="assets/mint_compare.mp4" target="_blank" rel="noopener"><img src="assets/mint_compare.jpg" alt=""><span> Mikazuki Mint </span><small> View clip </small></a>
+</nav>
+<h3> Research and production </h3>
+<div class="credits">
+<p><b> Codex (GPT) </b> Main experiments, Dec 12–19 </p>
+<p><b> Project owner </b> Direction and visual review </p>
+<p><b> Claude </b> November comparisons, <br> Dec 11 optimization and 19 video tests </p>
+<p><b> Image generation </b> Local diffusion model </p>
+</div>
+<p class="byline"> Connecting Lights by Shirona Link. Original Mikazuki Mint video generated with Grok. </p>
+<footer></footer>
+</section>
+
+<section class="slide numbers" data-title="Measurements">
+<header><b>CONXEL</b> Appendix / Measurements </header>
+<h2> Timing, line sensitivity and reconstruction </h2>
+<div class="measure">
+<article>
+<h3> Before decoding <small> (slide 8) </small></h3>
+<div class="timing"><div><strong>102.625</strong> s <br> Parts and base saved </div><span>⟶</span><div><strong>102.938</strong> s <br> First color </div></div>
+<p> In other runs, labels were ready <em>115–145 ms</em> before color. Repeat runs agreed. </p>
+<h3 style="border-top:2px solid var(--rule);padding-top:27px;margin-top:48px"> Reconstruction </h3>
+<p> 30 images, <strong>35,020,800</strong> pixels <br> Pixel differences <em>0</em>.</p>
+</article>
+<article>
+<h3> Detecting fine lines </h3>
+<p> AUC ranges from chance (0.5) to perfect (1). </p>
+<table>
+<tr><td> “Hair” </td><td>0.919</td></tr>
+<tr><td> Quality terms </td><td>0.925</td></tr>
+<tr><td> White noise </td><td>0.904</td></tr>
+<tr><td> “Hair” minus mean </td><td>0.524</td></tr>
+</table>
+</article>
+</div>
+<aside> Noise also scored highly. Removing the shared response brought the score close to chance (0.524). <em>Strong signals alone cannot identify hair.</em></aside>
+<footer></footer>
+</section>
+
+<section class="slide score numbers" data-title="Unseen images">
+<header><b>CONXEL</b> Appendix / Unseen images </header>
+<h2> Testing on unfamiliar images </h2>
+<p> How often did the predicted part match the label? <br> The AI chose the sample points. These counts cannot establish independent accuracy across every pixel. </p>
+<table>
+<thead><tr><th> Target </th><th> Matches / samples </th></tr></thead>
+<tbody>
+<tr><td> Five broad classes </td><td>6,661 / 6,748</td></tr>
+<tr><td> Nearby fine hair </td><td>358 / 380</td></tr>
+<tr><td> Distant fine hair </td><td><em>1 / 213</em></td></tr>
+</tbody></table>
+<aside> Other tests mistook a flower, a ribbon and a rose for hair. <br> A silver hairpin was labeled as hair at <em>all 6</em> sample points. </aside>
+<footer></footer>
+</section>
+
+<section class="slide dark sources" data-title="Sources">
+<header><b>CONXEL</b> References </header>
+<h2> Sources </h2>
+<dl>
+<dt> Conxel research notes </dt>
+<dd> §1  Representation <br> §3 A  Reconstruction and separation <br> §3 B–D  Diffusion and unseen images <br> §3 K  Underwater light tests <br> §5  Limits / §§7, 9  Credits </dd>
+<dt> Conxel Paint guide </dt><dd> Painting by hand and adding a layer in code </dd>
+<dt> Mikazuki Mint exhibit guide </dt><dd> Source clip, parts and GENSHI controls </dd>
+<dt> Conxel collection guide </dt><dd> Artwork titles and video layout </dd>
+</dl>
+<aside><em> Note</em> The artist’s observations on detail in code and suitability for pixel art remain untested. </aside>
+<footer></footer>
+</section>
+</main>
+<script>
+const deck = document.getElementById('deck');
+const pages = [...deck.querySelectorAll('section')];
+const clips = [...deck.querySelectorAll('video')];
+let pos = -1;
+let printing = false;
+const pad = n => String(n).padStart(2, '0');
+pages.forEach((page, i) => {
+  const count = document.createElement('span');
+  count.textContent = pad(i + 1) + ' / ' + pad(pages.length);
+  page.querySelector('footer').prepend(count);
+});
+function visible(clip) {
+  return !printing && !document.hidden && pages[pos]?.contains(clip);
+}
+for (const clip of clips) {
+  const still = document.createElement('img');
+  still.className = 'poster';
+  still.src = clip.getAttribute('poster');
+  still.alt = '';
+  clip.after(still);
+  clip.muted = true;
+  clip.addEventListener('play', () => { if (!visible(clip)) clip.pause(); });
+}
+function syncClips(restart = false) {
+  for (const clip of clips) {
+    if (!visible(clip)) {
+      clip.pause();
+      continue;
+    }
+    if (restart) clip.currentTime = 0;
+    clip.play().catch(() => {});
+  }
+}
+function fit() {
+  deck.style.setProperty('--zoom', Math.min(innerWidth / 1920, innerHeight / 1080));
+}
+function go(n, write = true) {
+  const next = Math.max(0, Math.min(n, pages.length - 1));
+  const changed = next !== pos;
+  pos = next;
+  pages.forEach((page, i) => page.classList.toggle('on', i === pos));
+  syncClips(changed);
+  if (write) history.replaceState(null, '', '#' + (pos + 1));
+}
+function hash() { go((parseInt(location.hash.slice(1), 10) || 1) - 1, false); }
+addEventListener('hashchange', hash);
+addEventListener('resize', fit);
+addEventListener('beforeprint', () => { printing = true; syncClips(); });
+addEventListener('afterprint', () => { printing = false; syncClips(); });
+document.addEventListener('visibilitychange', () => syncClips());
+addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || (e.target.closest('a') && e.key === 'Enter')) return;
+  const k = e.key;
+  if (['ArrowRight','PageDown',' ','Enter'].includes(k)) go(pos + 1);
+  else if (['ArrowLeft','PageUp','Backspace'].includes(k)) go(pos - 1);
+  else if (k === 'Home') go(0);
+  else if (k === 'End') go(pages.length - 1);
+  else if (k.toLowerCase() === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  else return;
+  e.preventDefault();
+});
+addEventListener('click', e => {
+  if (!e.target.closest('a') && !getSelection().toString()) go(pos + (e.clientX < innerWidth * .2 ? -1 : 1));
+});
+fit();
+hash();
+window.__slides = pages.length;
+</script>
+</body>
+</html>

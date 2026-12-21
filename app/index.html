@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONXEL — Conxel Paint</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162735;--muted:#596c79;--line:#dce3e6;--accent:#006f66;--mint:#d9f5ed}
+body{margin:0;color:var(--ink);background:#f9fbfb;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI",sans-serif}
+button,input{font:inherit;color:inherit;accent-color:var(--accent)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;background:white;border:1px solid #cbd6da;border-radius:9px;cursor:pointer;font-weight:600;white-space:nowrap}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent);background:#eefbf8}
+button:disabled{opacity:.36;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ed9a25;outline-offset:2px}
+button:is([aria-pressed=true],.primary){color:white;background:var(--accent);border-color:var(--accent)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.row,.foot,.tools,.palette,.layer,.bar{display:flex;align-items:center;gap:8px}
+header{height:68px;background:white;padding:0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:bold 21px Arial,sans-serif;letter-spacing:.095em}
+.brand svg{width:36px;height:36px;stroke:none}
+.brand small{font-size:11px;letter-spacing:.13em;color:var(--muted);margin-left:3px;border-left:1px solid var(--line);padding-left:14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 308px;height:calc(100dvh - 68px)}
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#192634;color:white;padding:0 24px;min-height:0;min-width:0}
+.bar,.foot{min-height:50px;color:#bdccd7;font-size:12px}
+.bar strong{font-size:14px;color:white;letter-spacing:.05em;margin-right:auto}
+.truncate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#size,#total,output,.order{font:12px ui-monospace,monospace;white-space:nowrap}
+#board{min-height:0;min-width:0;display:grid;place-items:center;container-type:size}
+.check{background:repeating-conic-gradient(#fff 0 25%,#eff1f2 0 50%) 0 0/24px 24px}
+#art{width:min(100cqw,calc(100cqh * var(--ratio)));height:auto;box-shadow:0 6px 25px #07162666;touch-action:none;cursor:crosshair}
+.foot{gap:10px}
+.foot svg{color:#73e1c6}
+#current{color:white;max-width:42%}
+#status{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+#status.warn{color:#ffd48c}
+aside{min-height:0;display:flex;flex-direction:column;background:#fff;overflow:auto}
+.panel{padding:18px;border-bottom:1px solid var(--line)}
+h2{font-size:14px;margin:0;letter-spacing:.06em}
+.tools{margin:12px 0 16px;gap:6px}
+.tools button{flex:1;flex-direction:column;font-size:12px;padding:10px 0;gap:5px}
+.tools svg{width:23px;height:23px}
+.history{margin-top:12px}
+.history button{flex:1;padding:7px 4px;font-size:13px}
+label,.caption{font-size:12px;font-weight:600;color:var(--muted)}
+input[type=range]{flex:1;min-width:0;cursor:pointer}
+output{font-weight:bold;text-align:right;width:48px}
+.palette{justify-content:space-between;margin:12px 0 1px;gap:3px}
+.palette button{border-radius:50%;width:26px;height:26px;padding:0;background:var(--color)!important;border:1px solid #17273833}
+.palette button[aria-pressed=true]{box-shadow:0 0 0 2px white,0 0 0 4px var(--ink)}
+.palette button:hover{transform:scale(1.09)}
+.stack{display:flex;flex-direction:column;min-height:195px;flex:1;padding:16px 12px 10px;background:#f8fafa}
+.stack>.row{padding:0 5px 12px}
+#total{border-radius:6px;background:#e5ebed;padding:3px 6px}
+.stack .row button{padding:6px 8px;font-size:12px}
+#add{margin-left:auto}
+#layers{overflow-y:auto;scrollbar-width:thin;min-height:0;flex:1}
+.layer{border-radius:9px;margin-bottom:4px;gap:0;border:1px solid transparent}
+.layer:has(.select[aria-pressed=true]){background:var(--mint);border-color:#6ecbb3}
+.layer button{border:none;background:transparent;color:var(--ink);padding:8px;font-size:13px}
+.layer .select{flex:1;min-width:0;justify-content:flex-start;padding-left:2px;font-weight:500}
+.layer .select[aria-pressed=true]{color:#005549;font-weight:700}
+.layer canvas{width:38px;height:30px;object-fit:contain;border-radius:4px;border:1px solid #19263421;background-size:10px 10px;flex:none}
+.layer.hidden .select{opacity:.5}
+.order{color:var(--muted);font-size:11px;margin-left:auto}
+dialog{border:0;border-radius:16px;color:var(--ink);padding:24px;width:min(420px,94vw);box-shadow:0 18px 60px #08172955}
+dialog::backdrop{background:#0a182b80}
+dialog h2{font-size:17px}
+dialog p{line-height:1.7;color:var(--muted)}
+dialog button{float:right}
+#links a{display:block;color:var(--accent);padding:8px 0;font:14px monospace}
+#links{margin-bottom:12px}
+@media(max-width:850px){
+ header{padding:0 12px}.brand small{display:none}main{grid-template-columns:minmax(0,1fr) 276px}.stage{padding:0 12px}
+}
+@media(max-width:680px){
+ header{height:58px;gap:4px}.brand{font-size:14px;gap:4px}.brand svg{width:25px;height:25px}
+ header button{font-size:12px;padding:8px}header button svg{display:none}
+ main{display:block}.stage{height:54dvh;min-height:290px}.bar,.foot{min-height:38px;font-size:11px}
+ .stack{height:320px;flex:auto}.panel{padding:12px 18px}.tools{margin:8px 0}
+ .tools button{flex-direction:row}.palette{max-width:350px}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="closed" viewBox="0 0 24 24"><path d="M2 9Q12 21 22 9M6 13l-2 3m8-1v4m6-6 2 3"/></symbol>
+ <symbol id="sheets" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<header>
+ <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#163345" d="M1 23 18 14 35 23 18 33Z"/><path fill="#10a38a" d="M1 17 18 8 35 17 18 27Z"/><path fill="#82ebce" d="M1 11 18 2 35 11 18 21Z"/><circle fill="#163345" cx="18" cy="11" r="4"/></svg>CONXEL<small>Conxel Paint</small></div>
+ <button id="fresh"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5m-7 3v7m-3.5-3.5h7"/></svg>New</button>
+ <button id="open"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></svg>Open</button>
+ <input hidden id="files" type="file" multiple accept=".json,.gz">
+ <button class="primary" id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>Save</button>
+</header>
+<main>
+ <section class="stage">
+  <div class="bar"><strong class="truncate" id="title"></strong><span id="size"></span></div>
+  <div id="board"><canvas class="check" id="art" width="1440" height="1080" aria-label="Drawing canvas"></canvas></div>
+  <div class="foot"><svg><use href="#sheets"/></svg><span class="truncate" id="current"></span><span role="status" id="status"></span></div>
+ </section>
+ <aside>
+  <section class="panel">
+   <h2>Tools</h2>
+   <div class="tools">
+    <button data-tool="brush" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 14C10 10 19 1 21 3S14 16 11 17ZM8 14C2 13 6 19 2 20Q11 23 11 17Z"/></svg>Brush</button>
+    <button data-tool="spray" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="11" height="12" rx="2"/><path d="M7 10V6h5v4M8 3h3m4 2h.1M18 3h.1M18 7h.1M21 2h.1M21 5h.1M21 9h.1"/></svg>Spray</button>
+    <button data-tool="erase" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 20 2 14 14 2l8 8-10 10H8Zm-1-11 8 8m-4 3h11"/></svg>Eraser</button>
+   </div>
+   <div class="row"><label for="width">Size</label><input id="width" type="range" min="1" max="160" value="24"><output for="width" id="value">24 px</output></div>
+   <div class="row history">
+    <button id="undo" disabled title="Ctrl+Z / ⌘Z"><svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h12a5 5 0 0 1 0 10h-4"/></svg>Undo</button>
+    <button id="redo" disabled title="Ctrl+Shift+Z / Ctrl+Y / ⌘⇧Z"><svg viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m5-5H9a5 5 0 0 0 0 10h4"/></svg>Redo</button>
+   </div>
+  </section>
+  <section class="panel"><h2>Palette</h2><div class="palette" id="colors"></div></section>
+  <section class="stack">
+   <div class="row">
+    <h2>Layers</h2><span id="total"></span>
+    <button id="add" class="primary">+ Add</button>
+    <button id="up" title="Up" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+    <button id="down" title="Down" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+   </div>
+   <div id="layers"></div>
+  </section>
+ </aside>
+</main>
+<dialog id="downloads">
+ <h2>Save Conxel</h2>
+ <p>Keep all three files together in an empty folder. Use the links below if a download did not start.</p>
+ <div id="links"></div>
+ <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+<script>
+'use strict';
+const FORMAT = 'dokodoko-concept-rgba-v1';
+const names = ['manifest.json', 'appearance.bin.gz', 'owner.u8.gz'];
+
+// Keep the straight RGBA bytes separate from canvas' premultiplied display copy.
+async function sha(bytes) {
+  if (globalThis.crypto?.subtle) {
+    const hash = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+  }
+  return shaFallback(bytes);
+}
+
+function shaFallback(bytes) {
+  const h = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+    0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const k = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const data = new Uint8Array(Math.ceil((bytes.length + 9) / 64) * 64);
+  data.set(bytes);
+  data[bytes.length] = 128;
+  const view = new DataView(data.buffer);
+  view.setUint32(data.length - 8, Math.floor(bytes.length / 0x20000000));
+  view.setUint32(data.length - 4, bytes.length * 8);
+  const w = new Uint32Array(64);
+  const rot = (x,n) => (x >>> n) | (x << (32 - n));
+  for (let pos = 0; pos < data.length; pos += 64) {
+    for (let i = 0; i < 16; i++) w[i] = view.getUint32(pos + 4*i);
+    for (let i = 16; i < 64; i++) {
+      const x = w[i-15], y = w[i-2];
+      w[i] = w[i-16] + (rot(x,7)^rot(x,18)^(x>>>3)) + w[i-7] + (rot(y,17)^rot(y,19)^(y>>>10));
+    }
+    let [a,b,c,d,e,f,g,t] = h;
+    for (let i = 0; i < 64; i++) {
+      const p = t + (rot(e,6)^rot(e,11)^rot(e,25)) + ((e&f)^(~e&g)) + k[i] + w[i];
+      const q = (rot(a,2)^rot(a,13)^rot(a,22)) + ((a&b)^(b&c)^(c&a));
+      t=g; g=f; f=e; e=(d+p)|0; d=c; c=b; b=a; a=(p+q)|0;
+    }
+    [a,b,c,d,e,f,g,t].forEach((v,i) => h[i] += v);
+  }
+  return Array.from(h, v => v.toString(16).padStart(8,'0')).join('');
+}
+
+async function gzip(data, unpack = false) {
+  const stream = unpack ? new DecompressionStream('gzip') : new CompressionStream('gzip');
+  const blob = data instanceof Blob ? data : new Blob([data]);
+  return new Uint8Array(await new Response(blob.stream().pipeThrough(stream)).arrayBuffer());
+}
+
+async function decode(files) {
+  const byName = new Map(Array.from(files, f => [f.name, f]));
+  if (files.length !== 3 || !names.every(n => byName.has(n))) {
+    throw Error('Select manifest.json, appearance.bin.gz and owner.u8.gz together');
+  }
+  const manifest = JSON.parse(await byName.get(names[0]).text());
+  const { width: W, height: H, appearance, layers: records } = manifest;
+  if (manifest.version !== 1 || manifest.format !== FORMAT ||
+      ![W,H].every(n => Number.isSafeInteger(n) && n > 0) ||
+      !Array.isArray(records) || records.length > 256) throw Error('Unsupported format or dimensions');
+  const packed = new Uint8Array(await byName.get(names[1]).arrayBuffer());
+  const raw = await gzip(packed, true);
+  const owner = await gzip(byName.get(names[2]), true);
+  if (owner.length !== W*H || raw.length !== appearance.rawBytes ||
+      packed.length !== appearance.packedBytes) throw Error('File length mismatch');
+  let warning = await sha(raw) !== appearance.rawSHA256 || await sha(packed) !== appearance.sha256;
+  const layers = [];
+  for (const meta of records) {
+    const { x, y, width, height, offset, count } = meta;
+    if (![offset,count].every(n => Number.isSafeInteger(n) && n >= 0) ||
+        offset + count > raw.length / 4 ||
+        (count && (![x,y,width,height].every(n => Number.isSafeInteger(n) && n >= 0) ||
+         width*height !== count || x + width > W || y + height > H))) {
+      throw Error('Invalid layer pixel range');
+    }
+    const bytes = new Uint8ClampedArray(raw.buffer, offset*4, count*4);
+    if (meta.sha256 && await sha(bytes) !== meta.sha256) warning = true;
+    layers.push(count ? { meta, bytes } : blank(meta));
+  }
+  layers.sort((a,b) => a.meta.z - b.meta.z);
+  return { manifest, layers, warning };
+}
+
+function blank(meta) {
+  return { meta: { ...meta, x:0, y:0, width:1, height:1 }, bytes:new Uint8ClampedArray(4) };
+}
+
+// Copy a rectangle without round-tripping RGB through the display canvas.
+function copyRect(src, stride, x, y, width, height, dst, pitch, dx, dy) {
+  for (let row = 0; row < height; row++) {
+    const start = 4*((y+row)*stride+x);
+    dst.set(src.subarray(start, start+4*width), 4*((dy+row)*pitch+dx));
+  }
+}
+
+function cropped(layer) {
+  if (!layer.edited) return layer;
+  const { meta, bytes } = layer;
+  const { width: W, height: H } = meta;
+  let x = W, y = H, end = 0, bottom = 0;
+  for (let v = 0; v < H; v++) {
+    for (let u = 0; u < W; u++) {
+      if (!bytes[4*(v*W+u)+3]) continue;
+      x = Math.min(x,u); y = Math.min(y,v);
+      end = Math.max(end,u+1); bottom = v+1;
+    }
+  }
+  if (!end) return blank(meta);
+  const width = end-x, height = bottom-y;
+  const data = new Uint8ClampedArray(width*height*4);
+  copyRect(bytes,W,x,y,width,height,data,width,0,0);
+  return { meta:{ ...meta, x,y,width,height }, bytes:data };
+}
+
+async function encode(doc) {
+  const { width: W, height: H } = doc.manifest;
+  const parts = doc.layers.map(cropped);
+  if (parts.length > 256) throw Error('Maximum of 256 layers');
+  const raw = new Uint8Array(parts.reduce((n,l) => n+l.bytes.length, 0));
+  const owner = new Uint8Array(W*H);
+  const layers = [];
+  let offset = 0;
+  for (const [z, { meta, bytes }] of parts.entries()) {
+    const { x,y,width,height } = meta;
+    const count = width*height;
+    raw.set(bytes,offset*4);
+    // As in paint.js, owner depends on raw alpha, independent of display settings.
+    for (let j = 0; j < count; j++) {
+      if (bytes[4*j+3] > 25) owner[(y+Math.floor(j/width))*W+x+j%width] = z;
+    }
+    layers.push({ ...meta, z, offset, count, opacity:meta.opacity ?? 1, visible:meta.visible ?? true,
+      support:[x,y,x+width,y+height], sourceBBox:[0,0,W,H], sha256:await sha(bytes) });
+    offset += count;
+  }
+  const packed = await gzip(raw);
+  const appearance = { ...doc.manifest.appearance, file:names[1], rawBytes:raw.length,
+    rawSHA256:await sha(raw), sha256:await sha(packed), packedBytes:packed.length };
+  const manifest = JSON.stringify({ ...doc.manifest, layers, appearance }, null, 2);
+  return [new Blob([manifest],{type:'application/json'}), new Blob([packed]), new Blob([await gzip(owner)])];
+}
+
+const $ = id => document.getElementById(id);
+const art = $('art'), ctx = art.getContext('2d');
+let doc, selected, stroke, dirty = false, busy = false;
+let tool = 'brush', color = [0,0,0];
+const label = m => m.label || m.name || m.concept || m.id;
+const visible = l => l.meta.visible !== false;
+
+const TILE = 64, MAX_STEPS = 50, MAX_BYTES = 256 * 1024 * 1024;
+const changes = [];
+let cursor = 0;
+
+function historyButtons() {
+  $('undo').disabled = busy || !!stroke || cursor === 0;
+  $('redo').disabled = busy || !!stroke || cursor === changes.length;
+}
+
+function trimHistory() {
+  // An added layer can grow on first paint and remain in memory after undo.
+  const cost = c => c.type === 'add' ? c.layer.bytes.byteLength : c.bytes || 0;
+  let bytes = changes.reduce((sum,c) => sum + cost(c),0);
+  while (changes.length > MAX_STEPS || bytes > MAX_BYTES) {
+    bytes -= cost(changes.shift());
+    cursor--;
+  }
+  historyButtons();
+}
+
+function record(change) {
+  changes.length = cursor;
+  cursor = changes.push(change);
+  dirty = true;
+  trimHistory();
+}
+
+function snapshot(layer,{x,y,w,h}) {
+  const data = new Uint8ClampedArray(w*h*4);
+  copyRect(layer.bytes,layer.meta.width,x,y,w,h,data,w,0,0);
+  return data;
+}
+
+function touchTile(x,y) {
+  const left = x - x%TILE, top = y - y%TILE;
+  const key = top*art.width + left;
+  if (!stroke.tiles.has(key)) {
+    const tile = { x:left, y:top, w:Math.min(TILE,art.width-left), h:Math.min(TILE,art.height-top) };
+    tile.before = snapshot(selected,tile);
+    stroke.tiles.set(key,tile);
+  }
+  return left + TILE;
+}
+
+function finishStroke() {
+  const tiles = [], layer = selected;
+  let bytes = 0;
+  for (const tile of stroke.tiles.values()) {
+    tile.after = snapshot(layer,tile);
+    if (tile.before.every((v,i) => v === tile.after[i])) continue;
+    tiles.push(tile);
+    bytes += tile.before.byteLength + tile.after.byteLength;
+  }
+  stroke = null;
+  if (tiles.length) record({type:'stroke',layer,tiles,bytes});
+  else trimHistory(); // Even erasing an empty layer can expand its buffer.
+}
+
+function travel(forward) {
+  if (busy || stroke || $('downloads').open) return;
+  const change = changes[forward ? cursor : cursor-1];
+  if (!change) return;
+  const { type,layer } = change, layers = doc.layers;
+  if (type === 'stroke') {
+    const g = layer.canvas.getContext('2d');
+    for (const tile of change.tiles) {
+      const { x,y,w,h } = tile;
+      copyRect(forward ? tile.after : tile.before,w,0,0,w,h,layer.bytes,layer.meta.width,x,y);
+      g.putImageData(layer.image,0,0,x,y,w,h);
+    }
+  } else if (type === 'add') {
+    // All subsequent moves are undone before this layer is removed.
+    if (forward) layers.push(layer);
+    else layers.pop();
+    selected = forward ? layer : change.previous;
+  } else if (type === 'move') {
+    const { from,to } = change;
+    [layers[from],layers[to]] = [layers[to],layers[from]];
+    selected = layer;
+  } else if (type === 'visibility') {
+    layer.meta.visible = forward ? !change.before : change.before;
+  }
+  cursor += forward ? 1 : -1;
+  dirty = true;
+  render();
+  refresh(type === 'add' || type === 'move');
+  historyButtons();
+}
+
+$('undo').onclick = () => travel(false);
+$('redo').onclick = () => travel(true);
+document.addEventListener('keydown',e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || e.isComposing || $('downloads').open) return;
+  const key = e.key.toLowerCase();
+  if (key !== 'z' && !(key === 'y' && e.ctrlKey && !e.shiftKey)) return;
+  e.preventDefault();
+  travel(key === 'y' || e.shiftKey);
+});
+
+function showStatus(message, warn = false) {
+  $('status').textContent = message;
+  $('status').classList.toggle('warn',warn);
+}
+
+function surface(layer) {
+  if (!layer.canvas) {
+    const { width,height } = layer.meta;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    layer.image = new ImageData(layer.bytes,width,height);
+    canvas.getContext('2d').putImageData(layer.image,0,0);
+    layer.canvas = canvas;
+  }
+  return layer.canvas;
+}
+
+function render() {
+  ctx.clearRect(0,0,art.width,art.height);
+  for (const layer of doc.layers) {
+    if (!visible(layer)) continue;
+    ctx.globalAlpha = layer.meta.opacity ?? 1;
+    ctx.drawImage(surface(layer),layer.meta.x,layer.meta.y);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function preview(layer) {
+  const c = layer.thumb, g = c.getContext('2d');
+  const { x,y,width,height } = layer.meta;
+  g.clearRect(0,0,c.width,c.height);
+  const s = Math.min(c.width/art.width,c.height/art.height);
+  g.drawImage(surface(layer),x*s,y*s,width*s,height*s);
+}
+
+function refresh(scroll = false) {
+  const list = $('layers'), index = doc.layers.indexOf(selected);
+  const prev = list.scrollTop;
+  list.replaceChildren();
+  $('total').textContent = doc.layers.length;
+  $('current').textContent = selected ? label(selected.meta) : 'No layer';
+  $('add').disabled = doc.layers.length >= 256;
+  $('down').disabled = index <= 0;
+  $('up').disabled = index < 0 || index === doc.layers.length-1;
+  if (!selected) showStatus('Select + Add to create a layer');
+  else if (!visible(selected)) showStatus('The selected layer is hidden',true);
+  else showStatus(dirty ? 'Unsaved changes' : 'Select + Add to paint on a new layer');
+  for (let i = doc.layers.length-1; i >= 0; i--) {
+    const layer = doc.layers[i], name = label(layer.meta);
+    const row = document.createElement('div');
+    row.className = visible(layer) ? 'layer' : 'layer hidden';
+    const eye = document.createElement('button');
+    eye.innerHTML = visible(layer) ? '<svg><use href="#eye"/></svg>' : '<svg><use href="#closed"/></svg>';
+    eye.title = name + (visible(layer) ? ' (hide)' : ' (show)');
+    eye.setAttribute('aria-label',eye.title);
+    eye.onclick = () => {
+      if (stroke) return;
+      const before = visible(layer);
+      layer.meta.visible = !before;
+      record({type:'visibility',layer,before});
+      refresh();
+      render();
+    };
+    const btn = document.createElement('button');
+    btn.className = 'select';
+    btn.title = name;
+    btn.setAttribute('aria-pressed',layer === selected);
+    btn.onclick = () => {
+      if (stroke) return;
+      selected = layer;
+      refresh();
+    };
+    layer.thumb = document.createElement('canvas');
+    layer.thumb.className = 'check';
+    layer.thumb.width = 80;
+    layer.thumb.height = 60;
+    preview(layer);
+    const title = document.createElement('span'), order = document.createElement('span');
+    title.className = 'truncate';
+    title.textContent = name;
+    order.className = 'order';
+    order.textContent = String(i).padStart(2,'0');
+    btn.append(layer.thumb,title,order);
+    row.append(eye,btn);
+    list.append(row);
+  }
+  list.scrollTop = prev;
+  if (scroll) list.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+}
+
+function newLayer(n) {
+  return blank({ id:'human-'+n, concept:'human:layer-'+n, name:'human-'+n,
+    label:'Layer '+n, visible:true, opacity:1 });
+}
+
+function add() {
+  if (doc.layers.length >= 256 || stroke) return;
+  let n = 1;
+  while (doc.layers.some(l => l.meta.concept === 'human:layer-'+n || l.meta.id === 'human-'+n)) n++;
+  const previous = selected;
+  selected = newLayer(n);
+  doc.layers.push(selected);
+  record({type:'add',layer:selected,previous});
+  refresh(true);
+}
+
+function move(step) {
+  const layers = doc.layers, i = layers.indexOf(selected);
+  if (stroke || i < 0 || !layers[i+step]) return;
+  [layers[i],layers[i+step]] = [layers[i+step],layers[i]];
+  record({type:'move',layer:selected,from:i,to:i+step});
+  refresh(true);
+  render();
+}
+
+function load(next) {
+  changes.length = cursor = 0;
+  historyButtons();
+  doc = next;
+  const { width,height,title } = doc.manifest;
+  art.width = width;
+  art.height = height;
+  art.style.setProperty('--ratio',width/height);
+  $('size').textContent = width+' × '+height+' px';
+  $('title').textContent = title || 'Untitled canvas';
+  selected = doc.layers.findLast(visible) || doc.layers.at(-1);
+  dirty = false;
+  render();
+  refresh(true);
+  if (doc.warning) showStatus('Warning: SHA-256 mismatch',true);
+}
+
+function fresh() {
+  load({ manifest:{version:1,format:FORMAT,width:1440,height:1080}, layers:[newLayer(1)] });
+  showStatus('Drag on the canvas to paint');
+}
+
+$('add').onclick = add;
+$('up').onclick = () => move(1);
+$('down').onclick = () => move(-1);
+$('fresh').onclick = () => {
+  if (!stroke && (!dirty || confirm('Discard changes and start over?'))) fresh();
+};
+$('width').oninput = e => $('value').value = e.target.value+' px';
+for (const btn of document.querySelectorAll('[data-tool]')) {
+  btn.onclick = () => {
+    tool = btn.dataset.tool;
+    for (const other of document.querySelectorAll('[data-tool]')) other.setAttribute('aria-pressed',btn === other);
+  };
+}
+const palette = { Black:'000000',White:'ffffff',Red:'ff0000',Green:'00ff00',Blue:'0000ff',Yellow:'ffff00',Cyan:'00ffff',Magenta:'ff00ff' };
+for (const [name,hex] of Object.entries(palette)) {
+  const btn = document.createElement('button');
+  btn.title = name;
+  btn.setAttribute('aria-label',name);
+  btn.setAttribute('aria-pressed',name === 'Black');
+  btn.style.setProperty('--color','#'+hex);
+  btn.onclick = () => {
+    color = hex.match(/../g).map(s => parseInt(s,16));
+    for (const other of $('colors').children) other.setAttribute('aria-pressed',btn === other);
+  };
+  $('colors').append(btn);
+}
+
+// Expand only the layer being edited so a stroke can cross its original bounds.
+function expand(layer) {
+  if (layer.edited) return;
+  const { x,y,width,height } = layer.meta;
+  const W = art.width, H = art.height;
+  if (width !== W || height !== H) {
+    const bytes = new Uint8ClampedArray(W*H*4);
+    copyRect(layer.bytes,width,0,0,width,height,bytes,W,x,y);
+    layer.bytes = bytes;
+    Object.assign(layer.meta,{ x:0, y:0, width:W, height:H });
+    layer.canvas = null;
+    surface(layer);
+  }
+  layer.edited = true;
+}
+
+function point(e) {
+  const b = art.getBoundingClientRect();
+  return { x:(e.clientX-b.left)*art.width/b.width, y:(e.clientY-b.top)*art.height/b.height };
+}
+
+function stamp(cx,cy,r) {
+  const W = art.width, H = art.height, data = selected.bytes;
+  const x0 = Math.max(0,Math.floor(cx-r)), x1 = Math.min(W,Math.ceil(cx+r));
+  const y0 = Math.max(0,Math.floor(cy-r)), y1 = Math.min(H,Math.ceil(cy+r));
+  for (let y = y0; y < y1; y++) {
+    let nextTile = 0;
+    for (let x = x0; x < x1; x++) {
+      const dist = Math.sqrt((x+.5-cx)**2 + (y+.5-cy)**2);
+      const a = Math.min(1,r+.5-dist);
+      if (a <= 0) continue;
+      if (x >= nextTile) nextTile = touchTile(x,y);
+      const i = (y*W+x)*4;
+      if (tool === 'erase') {
+        data[i+3] *= 1-a;
+        if (!data[i+3]) data.fill(0,i,i+3);
+      } else {
+        const old = (1-a)*data[i+3]/255, alpha = a+old;
+        for (let k = 0; k < 3; k++) data[i+k] = (color[k]*a+data[i+k]*old)/alpha;
+        data[i+3] = alpha*255;
+      }
+    }
+  }
+}
+
+function paint(p) {
+  const { x,y } = stroke;
+  const dx = p.x-x, dy = p.y-y, r = Number($('width').value)/2;
+  const steps = Math.max(1,Math.ceil(Math.hypot(dx,dy)/Math.max(.5,r*.32)));
+  for (let i = 1; i <= steps; i++) {
+    const u = x+dx*i/steps, v = y+dy*i/steps;
+    if (tool !== 'spray') stamp(u,v,r);
+    else {
+      for (let j = 0; j < Math.ceil(r*r*.12); j++) {
+        const angle = Math.random()*Math.PI*2, d = Math.sqrt(Math.random())*r;
+        stamp(u+d*Math.cos(angle),v+d*Math.sin(angle),.75);
+      }
+    }
+  }
+  const margin = Math.ceil(r)+3;
+  selected.canvas.getContext('2d').putImageData(selected.image,0,0,
+    Math.floor(Math.min(x,p.x))-margin,Math.floor(Math.min(y,p.y))-margin,
+    Math.ceil(Math.abs(dx))+2*margin,Math.ceil(Math.abs(dy))+2*margin);
+  Object.assign(stroke,p);
+  if (!stroke.frame) stroke.frame = requestAnimationFrame(() => {
+    if (stroke) stroke.frame = 0;
+    render();
+  });
+}
+
+art.onpointerdown = e => {
+  if (busy || stroke || e.button !== 0 || !selected || !visible(selected)) return;
+  art.setPointerCapture(e.pointerId);
+  expand(selected);
+  stroke = { id:e.pointerId, ...point(e), tiles:new Map() };
+  historyButtons();
+  paint(stroke);
+};
+art.onpointermove = e => {
+  if (stroke?.id === e.pointerId) paint(point(e));
+};
+art.onpointerup = art.onpointercancel = art.onlostpointercapture = e => {
+  if (stroke?.id !== e.pointerId) return;
+  if (e.type === 'pointerup') {
+    const p = point(e);
+    if (p.x !== stroke.x || p.y !== stroke.y) paint(p);
+  }
+  cancelAnimationFrame(stroke.frame);
+  finishStroke();
+  if (dirty) showStatus('Unsaved changes');
+  render();
+  preview(selected);
+};
+
+async function run(message, action) {
+  if (busy || stroke) return;
+  busy = true;
+  historyButtons();
+  document.querySelector('main').inert = document.querySelector('header').inert = true;
+  showStatus(message);
+  try { await action(); }
+  catch (error) { showStatus(error.message,true); }
+  finally {
+    busy = false;
+    historyButtons();
+    document.querySelector('main').inert = document.querySelector('header').inert = false;
+  }
+}
+
+$('open').onclick = () => {
+  if (!stroke) $('files').click();
+};
+$('files').onchange = () => {
+  const files = Array.from($('files').files);
+  $('files').value = '';
+  if (!files.length || (dirty && !confirm('Discard changes and open another file?'))) return;
+  run('Loading…',async () => load(await decode(files)));
+};
+$('save').onclick = () => run('Preparing files…', async () => {
+  const blobs = await encode(doc);
+  for (const a of $('links').children) URL.revokeObjectURL(a.href);
+  $('links').replaceChildren();
+  blobs.forEach((blob,i) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = a.textContent = names[i];
+    $('links').append(a);
+  });
+  $('downloads').showModal();
+  for (const a of $('links').children) a.click();
+  dirty = false;
+  showStatus('Check where your three files were saved.');
+});
+fresh();
+</script>
+</body>
+</html>

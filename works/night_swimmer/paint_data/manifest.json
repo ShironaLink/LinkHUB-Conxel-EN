@@ -1,0 +1,715 @@
+{
+  "version": 1,
+  "format": "dokodoko-concept-rgba-v1",
+  "width": 1440,
+  "height": 1080,
+  "layers": [
+    {
+      "id": "layer-0",
+      "concept": "night-swimmer:night",
+      "name": "night",
+      "label": "Night sky",
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 1080,
+      "offset": 0,
+      "count": 1555200,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "c5b9365a20846ee110b0a03dc9977e480ef64323dd4c6c06545a477c510d61f1"
+    },
+    {
+      "id": "layer-1",
+      "concept": "night-swimmer:constellation",
+      "name": "constellation",
+      "label": "Stars and meteors",
+      "z": 1,
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 726,
+      "offset": 1555200,
+      "count": 1045440,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        0,
+        1440,
+        726
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "eb92b9c2095d2f043643421f32bfe17d6af83f5cf5b24c341bacc761143098e9"
+    },
+    {
+      "id": "layer-2",
+      "concept": "night-swimmer:haze",
+      "name": "haze",
+      "label": "Clouds and afterglow",
+      "z": 2,
+      "x": 0,
+      "y": 674,
+      "width": 1440,
+      "height": 174,
+      "offset": 2600640,
+      "count": 250560,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        674,
+        1440,
+        848
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "691be5932a679af68bbb8a1eb5d8590ebb64bf179fee51ffc94c3915bb050ca4"
+    },
+    {
+      "id": "layer-3",
+      "concept": "night-swimmer:hills",
+      "name": "hills",
+      "label": "Distant mountains",
+      "z": 3,
+      "x": 0,
+      "y": 726,
+      "width": 1440,
+      "height": 354,
+      "offset": 2851200,
+      "count": 509760,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        726,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "10524101fcc2887bfbd29003d2c5b7d3a9afda601f33da16ba8ac3ece8a65fa0"
+    },
+    {
+      "id": "layer-4",
+      "concept": "night-swimmer:city",
+      "name": "city",
+      "label": "Lit windows",
+      "z": 4,
+      "x": 0,
+      "y": 763,
+      "width": 1440,
+      "height": 317,
+      "offset": 3360960,
+      "count": 456480,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        763,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "569d1260ca650c08fbf61e906a1cf3990b25ed24996563bcea0eb422872bdb0e"
+    },
+    {
+      "id": "layer-5",
+      "concept": "night-swimmer:houses",
+      "name": "houses",
+      "label": "Houses",
+      "z": 5,
+      "x": 0,
+      "y": 784,
+      "width": 1440,
+      "height": 296,
+      "offset": 3817440,
+      "count": 426240,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        784,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "5ce73e208ea5a2b96d193845cdbd3617005cfb655449d6a80adb0ae2c29fd53b"
+    },
+    {
+      "id": "layer-6",
+      "concept": "night-swimmer:lines",
+      "name": "lines",
+      "label": "Poles and wires",
+      "z": 6,
+      "x": 0,
+      "y": 574,
+      "width": 1440,
+      "height": 506,
+      "offset": 4243680,
+      "count": 728640,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        574,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "aeca4a251dde7bb4b1ab5c516c31d092db0e7ae09d6edb500a4a7904756b6a39"
+    },
+    {
+      "id": "layer-7",
+      "concept": "night-swimmer:aura",
+      "name": "aura",
+      "label": "Swimming light",
+      "z": 7,
+      "x": 108,
+      "y": 27,
+      "width": 1332,
+      "height": 734,
+      "offset": 4972320,
+      "count": 977688,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        108,
+        27,
+        1440,
+        761
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "79b99cab64fd501a3ce2832ee5d7bc60385db6552dcbf82c7a2eee5bb7610c79"
+    },
+    {
+      "id": "layer-8",
+      "concept": "night-swimmer:tail-far",
+      "name": "tail-far",
+      "label": "Tail fin, rear",
+      "z": 8,
+      "x": 798,
+      "y": 24,
+      "width": 642,
+      "height": 684,
+      "offset": 5950008,
+      "count": 439128,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        798,
+        24,
+        1440,
+        708
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "a3c488611de91b4611efd6be15061d97323585511ea444210ca248d00ce0b8b8"
+    },
+    {
+      "id": "layer-9",
+      "concept": "night-swimmer:tail",
+      "name": "tail",
+      "label": "Tail fin, front",
+      "z": 9,
+      "x": 806,
+      "y": 42,
+      "width": 634,
+      "height": 585,
+      "offset": 6389136,
+      "count": 370890,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        806,
+        42,
+        1440,
+        627
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "75ddcc8ce790b365e24b9ad1b721e5159e59b3513dc21ff9f511f7a78d848869"
+    },
+    {
+      "id": "layer-10",
+      "concept": "night-swimmer:dorsal",
+      "name": "dorsal",
+      "label": "Dorsal fin",
+      "z": 10,
+      "x": 454,
+      "y": 74,
+      "width": 563,
+      "height": 261,
+      "offset": 6760026,
+      "count": 146943,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        454,
+        74,
+        1017,
+        335
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "fdf09e3b1082567a03ad4df8cbec9217cb4f78098290d5851776c2a882c176a6"
+    },
+    {
+      "id": "layer-11",
+      "concept": "night-swimmer:fins-far",
+      "name": "fins-far",
+      "label": "Pelvic fin, rear",
+      "z": 11,
+      "x": 391,
+      "y": 478,
+      "width": 787,
+      "height": 210,
+      "offset": 6906969,
+      "count": 165270,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        391,
+        478,
+        1178,
+        688
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "06cb1cd1f96293563b430c364ca705d8ee6a674139ec4380afaf938c217641ec"
+    },
+    {
+      "id": "layer-12",
+      "concept": "night-swimmer:trunk",
+      "name": "trunk",
+      "label": "Goldfish body",
+      "z": 12,
+      "x": 335,
+      "y": 221,
+      "width": 591,
+      "height": 364,
+      "offset": 7072239,
+      "count": 215124,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        335,
+        221,
+        926,
+        585
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "84b795e2bbcf2f21369c6bc1a2fee12a90cc65c90585fe7b76a1c4f2a79df210"
+    },
+    {
+      "id": "layer-13",
+      "concept": "night-swimmer:scales",
+      "name": "scales",
+      "label": "Glittering scales",
+      "z": 13,
+      "x": 352,
+      "y": 226,
+      "width": 537,
+      "height": 349,
+      "offset": 7287363,
+      "count": 187413,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        352,
+        226,
+        889,
+        575
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "0d6421a8ca4ef42196251a118c782bb37286bda430819699398022a54ac0b105"
+    },
+    {
+      "id": "layer-14",
+      "concept": "night-swimmer:cheek",
+      "name": "cheek",
+      "label": "Gills and mouth",
+      "z": 14,
+      "x": 336,
+      "y": 341,
+      "width": 248,
+      "height": 193,
+      "offset": 7474776,
+      "count": 47864,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        336,
+        341,
+        584,
+        534
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "23c5a50f39999e35661c209ff9bb3e3bf6f7dd241b9be19132e0f3ef43bf4cd0"
+    },
+    {
+      "id": "layer-15",
+      "concept": "night-swimmer:eye",
+      "name": "eye",
+      "label": "Goldfish eye",
+      "z": 15,
+      "x": 385,
+      "y": 367,
+      "width": 90,
+      "height": 90,
+      "offset": 7522640,
+      "count": 8100,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        385,
+        367,
+        475,
+        457
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "dd95a313d508266864ee8529ac39f776eee5d9b683f765fab1dbd76d4ffefb3a"
+    },
+    {
+      "id": "layer-16",
+      "concept": "night-swimmer:veil",
+      "name": "veil",
+      "label": "Silky pectoral fin",
+      "z": 16,
+      "x": 535,
+      "y": 435,
+      "width": 436,
+      "height": 206,
+      "offset": 7530740,
+      "count": 89816,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        535,
+        435,
+        971,
+        641
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "2254c8461f6dab9efec665c2e42b906c7e1ea930821b3711e0e46d261302134a"
+    },
+    {
+      "id": "layer-17",
+      "concept": "night-swimmer:rays",
+      "name": "rays",
+      "label": "Base of tail",
+      "z": 17,
+      "x": 785,
+      "y": 297,
+      "width": 224,
+      "height": 138,
+      "offset": 7620556,
+      "count": 30912,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        785,
+        297,
+        1009,
+        435
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "31b52655e0a72552c2d598df0c2f54952d661d4bc9303c4ffce929312af1aef8"
+    },
+    {
+      "id": "layer-18",
+      "concept": "night-swimmer:bubbles",
+      "name": "bubbles",
+      "label": "Star bubbles",
+      "z": 18,
+      "x": 152,
+      "y": 138,
+      "width": 1228,
+      "height": 619,
+      "offset": 7651468,
+      "count": 760132,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        152,
+        138,
+        1380,
+        757
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "1bf647c4ee70975ce2310cfd54789e98f2717d77be833c1923e50b8ffc00b33a"
+    },
+    {
+      "id": "layer-19",
+      "concept": "night-swimmer:tiles",
+      "name": "tiles",
+      "label": "Roof tiles",
+      "z": 19,
+      "x": 0,
+      "y": 911,
+      "width": 1440,
+      "height": 169,
+      "offset": 8411600,
+      "count": 243360,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        911,
+        1440,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "57aed419ae2b0d41a6e5badba2c7c827077d6143fad917cad6a087aea5e913c6"
+    },
+    {
+      "id": "layer-20",
+      "concept": "night-swimmer:shadow",
+      "name": "shadow",
+      "label": "Cat shadow",
+      "z": 20,
+      "x": 58,
+      "y": 917,
+      "width": 308,
+      "height": 16,
+      "offset": 8654960,
+      "count": 4928,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        58,
+        917,
+        366,
+        933
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "44a058056e8ffd8aaff78bfacc7505b517ea1569e5b56363a30888e3e1bf79db"
+    },
+    {
+      "id": "layer-21",
+      "concept": "night-swimmer:cat-tail",
+      "name": "cat-tail",
+      "label": "Cat tail",
+      "z": 21,
+      "x": 38,
+      "y": 816,
+      "width": 206,
+      "height": 106,
+      "offset": 8659888,
+      "count": 21836,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        38,
+        816,
+        244,
+        922
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "8811ed7c57f793f1b2ced84e945cc9fe1f703b26302d3da50a04b5836b5dbf8b"
+    },
+    {
+      "id": "layer-22",
+      "concept": "night-swimmer:cat",
+      "name": "cat",
+      "label": "Cat on the roof",
+      "z": 22,
+      "x": 162,
+      "y": 598,
+      "width": 204,
+      "height": 331,
+      "offset": 8681724,
+      "count": 67524,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        162,
+        598,
+        366,
+        929
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "7ea99ee71dbcf3d81cb7dcb5a973b403c7edcbcdab4d95560f750ab9299ac8eb"
+    },
+    {
+      "id": "layer-23",
+      "concept": "night-swimmer:bell",
+      "name": "bell",
+      "label": "Red collar and bell",
+      "z": 23,
+      "x": 149,
+      "y": 724,
+      "width": 177,
+      "height": 50,
+      "offset": 8749248,
+      "count": 8850,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        149,
+        724,
+        326,
+        774
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "d08ec398f8988ffeebd4b7c607101407867a5ccd7f8582e225befab925b36494"
+    },
+    {
+      "id": "layer-24",
+      "concept": "night-swimmer:dust",
+      "name": "dust",
+      "label": "Foreground sparks",
+      "z": 24,
+      "x": 0,
+      "y": 618,
+      "width": 1429,
+      "height": 462,
+      "offset": 8758098,
+      "count": 660198,
+      "opacity": 1,
+      "visible": true,
+      "support": [
+        0,
+        618,
+        1429,
+        1080
+      ],
+      "sourceBBox": [
+        0,
+        0,
+        1440,
+        1080
+      ],
+      "sha256": "f0e383a8981802aa2b3f67befce267a77513a60c751c9ba2179df242ec40dcb1"
+    }
+  ],
+  "appearance": {
+    "file": "appearance.bin.gz",
+    "rawBytes": 37673184,
+    "rawSHA256": "e5b4cfbf49d575d42d38d7fdf94345df914dd887646bf897883093a43d7cd33d",
+    "sha256": "eefc8488648ffab14e4cfada9810d152671e229b67c1daaea0238c3edec4e88d",
+    "packedBytes": 6990804
+  }
+}
